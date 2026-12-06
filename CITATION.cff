@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: Hermes EGM
+message: >-
+  Cite this release when you use Hermes EGM. It was developed with Hermes Agent
+  assistance. Thomas Steffek contributed configurable reviewer budgets (PR 1).
+authors:
+  - given-names: William
+    family-names: Bohn
+    orcid: https://orcid.org/0009-0006-8731-496X
+version: 0.4.0
+date-released: 2026-11-17
+license: Apache-2.0
+repository-code: https://github.com/willbohn/hermes-egm
+url: https://github.com/willbohn/hermes-egm/releases/tag/v0.4.0
+abstract: Fresh-context, tool-free Elephant-Goldfish design reviewers for Hermes Agent, with checked citations.
+keywords:
+  - design review
+  - LLM
+  - Hermes Agent
+  - plugin
