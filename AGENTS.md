@@ -14,7 +14,7 @@ Attribution and distribution details are in [NOTICE](NOTICE).
 
 ## Source map and checks
 
-- `hermes_egm/plugin.py`: native tool, seven skills, frozen per-session routing guidance.
+- `hermes_egm/plugin.py`: native tool, eight skills, frozen per-session routing guidance.
 - `hermes_egm/policy.py`: strict operator settings and canonical project scope.
 - `hermes_egm/auto_store.py`: atomic automatic-attempt limits; no text/result storage.
 - `hermes_egm/review.py`: snapshot, model requests, validation and aggregation.

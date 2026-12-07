@@ -1,4 +1,4 @@
-"""Register one native review tool and seven on-demand workflow skills."""
+"""Register one native review tool and eight on-demand workflow skills."""
 
 from __future__ import annotations
 
@@ -22,6 +22,10 @@ SKILLS = {
     "egm-review-loop": "Run a user-budgeted revision/review cycle, never an endless loop.",
     "egm-drift-report": "Compare an accepted design with explicit implementation snapshots.",
     "egm-bootstrap": "Document an existing codebase from inspected source evidence.",
+    "egm-lite": (
+        "Use only on explicit EGM-Lite or phase command "
+        "(`checklist`, `exec`, `review`, `goldfish`)."
+    ),
 }
 TOOL_SCHEMA: dict[str, object] = {
     "name": "egm_review",

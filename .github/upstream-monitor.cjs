@@ -2,7 +2,7 @@
 'use strict';
 
 const MARKER = '<!-- upstream-monitor:report -->';
-const GOOGLE_BASELINE = '6a8001ea31ccf72430ba0603a467ec6df9f69dd7'; // Before v0.2.0.
+const GOOGLE_BASELINE = 'e295575105a0877cf5773d315001192d2993b775'; // Triaged upstream HEAD.
 const ISSUE = 7;
 
 

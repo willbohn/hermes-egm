@@ -13,7 +13,7 @@ For installation and a first review, see the [Quickstart](../README.md#quickstar
 
 **The main agent** works with the user, reads relevant project files and prepares
 the review input. It can draft documents or apply requested changes using normal
-Hermes tools. The seven workflow skills guide this work.
+Hermes tools. The eight workflow skills guide this work.
 
 **The reviewers** are separate model requests with no tools. They receive only
 the supplied text snapshot, the review instructions and the required output
@@ -24,9 +24,9 @@ The three review lenses have different jobs:
 
 | Lens | Focus |
 | --- | --- |
-| `comprehension` | Target-only self-containment: paraphrase the stated goals, behavior and constraints, then find undefined terms, contradictions and unstated assumptions. |
-| `design` | Simplicity, scope and alternatives; justified trade-offs, material risks, trust boundaries, failure modes and mitigations. |
-| `readiness` | Concrete implementation decisions: interfaces/contracts, data flow, ownership, failure handling and testable acceptance criteria, checked against supplied sources. |
+| `comprehension` | Target-only self-containment: paraphrase stated goals, proposed behavior, described existing system and constraints, then find project-specific undefined terms, contradictions and unstated assumptions. |
+| `design` | Simplicity, reuse, scope and alternatives; justified trade-offs rather than unexamined false compromises (noting secondary trade-offs), material risks, trust boundaries, failure modes and mitigations. |
+| `readiness` | Concrete implementation decisions and codebase claims: interfaces/contracts, data flow, ownership, failure handling, contradictions with supplied sources and testable acceptance criteria. |
 
 A request can use one, two or all three lenses. Each gets a fresh call through the
 active Hermes model route. Different lenses do not imply different model families.
@@ -38,33 +38,52 @@ active Hermes model route. Different lenses do not imply different model familie
 The core pattern is shared: a context-rich author prepares a document, fresh
 reviewers challenge it without the drafting conversation, and the user decides
 what to change. Hermes EGM implements that pattern, not the complete
-[Google-originated review protocol](https://github.com/google/elephant-goldfish-model/blob/72d06f52a2482885d9a64bd24b291c6e8628942c/skills/egm-review/SKILL.md).
+[Google-originated review protocol](https://github.com/google/elephant-goldfish-model/blob/e295575105a0877cf5773d315001192d2993b775/skills/egm-review/SKILL.md).
 
 Important differences:
 
-- Google EGM's full review has staged zoom-out, comprehension, design critique,
-  another zoom-out, and implementation-readiness checks against explicit document
-  standards. Hermes EGM runs three lens rubrics concurrently from one caller snapshot;
-  its explicit criteria do not enforce those standards or split feature and implementation ranges.
-- Like Google's comprehension stage, Hermes's comprehension lens now reads the target
+- Google EGM's full review has staged zoom-out (including TRIZ inventive-catalyst),
+  comprehension, design critique, another zoom-out, and implementation-readiness
+  checks against explicit document standards. Hermes EGM runs three lens rubrics
+  concurrently from one caller snapshot; its criteria incorporate reuse, false-compromise
+  trade-offs and codebase-claim checks without enforcing upstream document standards or
+  splitting feature and implementation ranges.
+- Like Google's comprehension stage, Hermes's comprehension lens reads the target
   alone and returns a short paraphrase plus findings. It remains a concurrent request,
   not a stage whose result controls later reviews. Design and readiness also receive
   the selected supporting sources, but never the comprehension result.
 - Google reviewers can inspect referenced sources through read-only tools. Hermes
   reviewers have no tools and depend on caller-selected excerpts. Literal citation
   checks add traceability, but cannot establish source completeness or reasoning quality.
-- The seven Hermes skills are lightweight workflow guidance, not copies of Google's
-  seven-lens brainstorming, recursive bootstrap, report synthesis or staged orchestration.
-  Review loops require an explicit user budget; failed calls are not retried automatically.
+- The eight Hermes skills (including `egm-lite` for rapid small changes and standalone
+  diff reviews) are concise, Hermes-native workflow guidance adapted for `egm_review`,
+  not verbatim copies of Google's seven-lens brainstorming, recursive worker bootstrap,
+  report synthesis or staged orchestration. Review loops require an explicit user
+  budget; failed calls are not retried automatically.
 
 Use this plugin for bounded fresh-context critique. A completed Hermes review is
 not evidence that Google's full protocol ran or that a design is ready to implement.
 
+### Resuming a workflow
+
+When returning to a project, existing artifacts show what started — never that a
+review finished or that a human approved implementation. Confirm target scope and
+approval before editing code:
+
+| Artifact | Suggested next step |
+| --- | --- |
+| No artifacts yet | `hermes-egm:egm-brainstorm` for a new feature, `hermes-egm:egm-lite` for a small change, or `hermes-egm:egm-bootstrap` to document existing code. |
+| `concepts_brief.md` | Review the brief and `Alternatives Weighed`, then run `hermes-egm:egm-draft`. |
+| `design_draft.md` or `docs/designs/<feature>.md` | Continue drafting or run `hermes-egm:egm-review` on the target and relevant source excerpts. |
+| `egm_lite_checklist.md` | Check `- [ ]` / `- [x]` progress and whether a task is active; run `review`/`goldfish` or `exec` only on explicit user command. Standalone diff reviews ignore existing checklists. |
+| Saved review JSON | Check `status`/`outcome` and confirm the reviewed files still match the snapshot (re-run review if files changed, since `snapshot_id` hashes the full ordered snapshot), then run `hermes-egm:egm-resolve`. |
+
 ### Registered components
 
-The [manifest](../plugin.yaml) declares one tool, `egm_review`, and three activation
-settings. The [entrypoint](../__init__.py) loads the registration function in
-[`hermes_egm/plugin.py`](../hermes_egm/plugin.py), which registers the tool, seven
+The [manifest](../plugin.yaml) declares one tool, `egm_review`, and five settings
+(three activation settings plus per-reviewer timeout and output-token budgets). The
+[entrypoint](../__init__.py) loads the registration function in
+[`hermes_egm/plugin.py`](../hermes_egm/plugin.py), which registers the tool, eight
 on-demand skills and a short activation section for the main agent's prompt.
 
 There are no extra runtime packages, required credentials, execution hooks,
@@ -310,7 +329,7 @@ The main test areas are:
 
 | Tests | Coverage |
 | --- | --- |
-| [`test_plugin.py`](../tests/test_plugin.py) | Registration, input rejection and exclusion of injected parent context. |
+| [`test_plugin.py`](../tests/test_plugin.py), [`test_skills.py`](../tests/test_skills.py) | Registration, skill frontmatter/contracts, input rejection and exclusion of injected parent context. |
 | [`test_inputs.py`](../tests/test_inputs.py), [`test_review.py`](../tests/test_review.py) | Snapshot input validation and fingerprints. |
 | [`test_findings.py`](../tests/test_findings.py) | Output shape, source IDs, line numbers and literal quotes. |
 | [`test_runner.py`](../tests/test_runner.py) | Concurrent calls, duplicate merging, failures and cancellation. |
