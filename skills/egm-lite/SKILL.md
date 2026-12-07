@@ -1,7 +1,7 @@
 ---
 name: egm-lite
 description: "Use only when the user explicitly requests EGM-Lite or issues checklist, exec, review, or goldfish. Fast-track small changes with gated execution and diff review."
-version: 0.4.0
+version: 0.5.0
 license: Apache-2.0
 ---
 

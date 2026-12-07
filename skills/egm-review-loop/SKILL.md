@@ -1,7 +1,7 @@
 ---
 name: egm-review-loop
 description: "Repeat a review only within an explicit user budget."
-version: 0.4.0
+version: 0.5.0
 license: Apache-2.0
 ---
 
