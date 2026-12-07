@@ -4,6 +4,7 @@
 
 ### Added
 
+- A GitHub citation for the published plugin, with its human credit, ORCID and development acknowledgments.
 - Read-only Semgrep CI for new pull-request findings and full default-branch scans.
 
 ## 0.4.0 (2026-11-17)

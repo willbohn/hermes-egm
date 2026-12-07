@@ -38,7 +38,9 @@ compatibility metadata and artwork links. Validate the pinned source before
 submitting an entry or updating an existing submission.
 
 Prepare the manifest version and changelog in a pull request. After its checks
-pass and it merges, publish a tag and release at that exact commit. Include an
+pass and it merges, publish a tag and release at that exact commit. Keep the
+version, actual publication date, and release URL in `CITATION.cff` aligned
+with the published release. Do not fill in a date before release. Include an
 immutable install command in the release notes. For changes to reviewer requests,
 run a bounded manual live-model smoke test with public sample input; CI's fake
 provider is not evidence of live inference. Update the catalog in a separate
