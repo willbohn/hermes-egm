@@ -5,15 +5,26 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal, cast
+from typing import Literal
 
 Activation = Literal["manual", "suggest", "auto"]
-_ACTIVATIONS: tuple[Activation, ...] = ("manual", "suggest", "auto")
 _SETTINGS_KEYS = frozenset({"activation", "auto_projects", "auto_max_reviews_per_session"})
 
 
 class InvalidPolicy(ValueError):
     """Activation settings do not meet the policy contract."""
+
+
+def _parse_activation(value: object) -> Activation:
+    if not isinstance(value, str):
+        raise InvalidPolicy("activation must be one of manual, suggest or auto.")
+    if value == "manual":
+        return "manual"
+    if value == "suggest":
+        return "suggest"
+    if value == "auto":
+        return "auto"
+    raise InvalidPolicy("activation must be one of manual, suggest or auto.")
 
 
 def _canonical_root(entry: object) -> Path:
@@ -47,9 +58,7 @@ class ActivationPolicy:
                 "Unrecognized activation setting; expected activation, auto_projects "
                 "and auto_max_reviews_per_session."
             )
-        activation = settings.get("activation", "suggest")
-        if activation not in _ACTIVATIONS:
-            raise InvalidPolicy("activation must be one of manual, suggest or auto.")
+        activation = _parse_activation(settings.get("activation", "suggest"))
         projects = settings.get("auto_projects", [])
         if not isinstance(projects, list):
             raise InvalidPolicy("auto_projects must be a list of absolute directory paths.")
@@ -64,7 +73,7 @@ class ActivationPolicy:
         if not 1 <= limit <= 3:
             raise InvalidPolicy("auto_max_reviews_per_session must be an integer from 1 to 3.")
         return cls(
-            activation=cast(Activation, activation),
+            activation=activation,
             auto_projects=tuple(roots),
             auto_max_reviews_per_session=limit,
         )

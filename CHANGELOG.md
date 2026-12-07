@@ -6,6 +6,19 @@
 
 - A GitHub citation for the published plugin, with its human credit, ORCID and development acknowledgments.
 - Read-only Semgrep CI for new pull-request findings and full default-branch scans.
+- Eighth workflow skill `egm-lite` for rapid small iterations, spec revisions, refactors, bug fixes and standalone diff reviews, with decoupled phases, adaptive spec-review gating, baseline tracking and presentation-only triage via `egm_review`.
+- Skill frontmatter and contract regression tests (`tests/test_skills.py`).
+- Workflow resumption guide, brownfield review quickstart, cost/lens guidance and public review-example scrubbing guidance in `README.md` and `docs/REVIEW_GUIDE.md`.
+
+### Changed
+
+- Aligned existing workflow skills with Google EGM updates through `e295575`: `SITEMAP.md` -> `README.md` design-index fallback and `Alternatives Weighed` in brainstorm/draft; linked-file vs external-URL approval and safe example sharing in `egm-review`; structured triage in `egm-resolve`; churn-stop guidance in `egm-review-loop`; `.NET`/Bazel/preservation/large-tree confirmation in `egm-bootstrap`; and dated drift report option in `egm-drift-report`.
+- Expanded reviewer rubrics in `hermes_egm/review.py` to cover described existing-system context and project-specific terms (`comprehension`), reuse and unexamined false compromises with secondary trade-offs (`design`), and codebase-claim contradictions (`readiness`).
+- Advanced `GOOGLE_BASELINE` in `.github/upstream-monitor.cjs` to `e295575105a0877cf5773d315001192d2993b775`.
+
+### Fixed
+
+- Removed the redundant `cast` in `hermes_egm/policy.py` so strict mypy passes on both mypy 1.18 and mypy 2.4+.
 
 ## 0.4.0 (2026-11-17)
 

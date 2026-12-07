@@ -26,10 +26,17 @@ class ActivationPolicyTests(unittest.TestCase):
         self.assertEqual(policy.auto_max_reviews_per_session, 1)
 
     def test_unknown_settings_and_invalid_activation_are_rejected(self) -> None:
+        class AlwaysEqual:
+            def __eq__(self, _other: object) -> bool:
+                return True
+
         for settings in (
             {"activation": "always"},
             {"activation": 1},
+            {"activation": True},
+            {"activation": False},
             {"activation": None},
+            {"activation": AlwaysEqual()},
             {"auto_project": []},
         ):
             with self.subTest(settings=settings), self.assertRaises(InvalidPolicy):

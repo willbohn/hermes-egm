@@ -1,21 +1,26 @@
 ---
 name: egm-brainstorm
 description: "Explore a feature before committing to a design."
-version: 0.2.0
+version: 0.4.0
 license: Apache-2.0
 ---
 
 # egm-brainstorm
 
-Use for a consequential feature with unresolved design choices, not a small clear fix.
-Identify the goal, constraints, non-goals and the smallest useful outcome. Resolve
-retrievable details yourself; ask only for decisions that materially change the design.
-Write a concise `concepts_brief.md` in the agreed project location using normal Hermes
-file tools. Separate observed facts from assumptions. Describe alternatives and risks.
-If the user requested an independent challenge, call `egm_review` with that brief as the
-target and explicit relevant sources; choose the `design` lens. Read the native tool's
-status and evidence before presenting findings. No implementation yet unless requested.
-Pass the agreed brief to `hermes-egm:egm-draft`.
+Use for a consequential feature with unresolved design choices, not a small clear fix
+(use `hermes-egm:egm-lite` for small rapid iterations). Identify the goal, constraints,
+non-goals and the smallest useful outcome. Resolve retrievable details yourself; ask
+only for decisions that materially change the design. Challenge weak assumptions
+directly in plain English before affirming them. Write a concise `concepts_brief.md`
+in the agreed project location using normal Hermes file tools. Separate observed facts
+from assumptions, and include an `Alternatives Weighed` section with pros, cons and
+trade-offs so `egm-draft` can preserve them. If the user publishes the brief as an RFC
+under `docs/designs/`, register it in `docs/designs/SITEMAP.md` if present, otherwise
+`docs/designs/README.md` if present. If the user requested an independent challenge,
+call `egm_review` with that brief as the target and explicit relevant sources; choose
+the `design` lens. Read the native tool's status and evidence before presenting
+findings. No implementation yet unless requested. Pass the agreed brief to
+`hermes-egm:egm-draft`.
 
 ## Boundaries
 

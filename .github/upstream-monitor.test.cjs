@@ -49,7 +49,7 @@ test('creates one report, reuses it, and is idempotent for the same run', async 
   assert.equal(f.updates[0].issue_number, 7);
 
   assert.match(f.updates[0].body, /\*\*success\*\*/);
-  assert.match(f.updates[0].body, /compare\/6a8001ea31ccf72430ba0603a467ec6df9f69dd7\.\.\.b{40}/);
+  assert.match(f.updates[0].body, /compare\/e295575105a0877cf5773d315001192d2993b775\.\.\.b{40}/);
   assert.deepEqual(f.failures, []);
   f.args.context.runId = 124;
   await report(f.args);

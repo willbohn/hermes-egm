@@ -1,7 +1,7 @@
 ---
 name: egm-review-loop
 description: "Repeat a review only within an explicit user budget."
-version: 0.2.0
+version: 0.4.0
 license: Apache-2.0
 ---
 
@@ -14,7 +14,8 @@ as a workaround for a blocked automatic call. Agree a small round budget
 can make up to three reviewer requests, plus any host retries/fallbacks. Follow
 `hermes-egm:egm-review` and `hermes-egm:egm-resolve` for each round. Send fresh snapshots,
 not the earlier reviewers' arguments; retain prior findings separately for comparison.
-Stop on failure, repeated disputed findings, scope growth, no useful improvement, or
+Stop on failure, churn (a new finding targeting an area where undoing an earlier fix
+would resolve it), repeated disputed findings, scope growth, no useful improvement, or
 the agreed budget. Do not chase an empty findings list indefinitely. Summarize unresolved
 issues and remaining uncertainty; repeated agreement can still miss defects.
 
