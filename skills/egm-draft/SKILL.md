@@ -1,7 +1,7 @@
 ---
 name: egm-draft
 description: "Draft a self-contained, testable technical specification."
-version: 0.4.0
+version: 0.5.0
 license: Apache-2.0
 ---
 

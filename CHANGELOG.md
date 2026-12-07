@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.5.0 (2026-12-07)
+
 ### Added
 
 - A GitHub citation for the published plugin, with its human credit, ORCID and development acknowledgments.

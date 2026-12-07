@@ -1,7 +1,7 @@
 ---
 name: egm-resolve
 description: "Triage findings and apply selected design changes."
-version: 0.4.0
+version: 0.5.0
 license: Apache-2.0
 ---
 

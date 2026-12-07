@@ -1,7 +1,7 @@
 ---
 name: egm-bootstrap
 description: "Document an existing project from actual inspected source."
-version: 0.4.0
+version: 0.5.0
 license: Apache-2.0
 ---
 
