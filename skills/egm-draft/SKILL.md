@@ -1,21 +1,27 @@
 ---
 name: egm-draft
 description: "Draft a self-contained, testable technical specification."
-version: 0.2.0
+version: 0.4.0
 license: Apache-2.0
 ---
 
 # egm-draft
 
 Read the agreed brief and the relevant actual code/interfaces. Write `design_draft.md`
-in the agreed project location using ordinary Hermes file tools. Include: problem and
-non-goals; current behavior with sources; chosen approach and alternatives; interfaces
-and data flow; failure/security behavior; implementation steps; acceptance tests;
+in the agreed project location using ordinary Hermes file tools. Keep drafting strictly
+design-only (no production code edits; illustrative snippets belong in Markdown or a
+temporary scratchpad outside the source tree). If a new request contradicts earlier
+agreed goals or architecture, pause and resolve the contradiction before editing files.
+Include: problem and non-goals; current behavior with sources; chosen approach and
+alternatives (carrying forward `Alternatives Weighed` from the brief); interfaces and
+data flow; failure/security behavior; implementation steps; acceptance tests;
 rollout/rollback where applicable; unresolved questions. Use the smallest design that
 meets the goal. Do not silently fill factual gaps. Keep the document understandable
 without this conversation. Show a short summary and ask for consequential unresolved
 decisions together rather than interrupting after every paragraph. Present the draft
-as a proposal and leave unresolved decisions explicit.
+as a proposal and leave unresolved decisions explicit. When saving a finalized design
+to a design directory, register it in `SITEMAP.md` if present, otherwise `README.md`
+if present.
 
 At the completed-draft checkpoint, follow the session's EGM activation policy:
 - `manual`: wait for an explicit review request.

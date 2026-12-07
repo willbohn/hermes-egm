@@ -1,20 +1,28 @@
 ---
 name: egm-bootstrap
 description: "Document an existing project from actual inspected source."
-version: 0.2.0
+version: 0.4.0
 license: Apache-2.0
 ---
 
 # egm-bootstrap
 
 Inspect existing README/architecture notes and the smallest relevant entrypoints,
-interfaces, storage boundaries and tests. Reuse existing project conventions. Write
-concise documentation grounded in named source files using normal Hermes file tools;
-separate verified behavior, inference and unanswered questions. Avoid recursively
-documenting every directory or generating a large documentation tree without a need.
-When requested, use `egm_review` on a bounded documentation/source snapshot to challenge
-clarity and implementation fit. Its coverage is only the supplied sources. Do not
-rewrite project policy or move files outside the user's authorized scope.
+interfaces, storage boundaries and tests. Recognize the repository's language/build
+ecosystem (Python, Node/TS, Rust, Go, .NET `*.sln`/`*.slnx`/`*.csproj`, Make, Bazel
+using valid recursive targets like `//pkg/...` or `//pkg:all`), skipping test-only,
+generated, vendored and `.gitignore`-excluded directories. Reuse existing project
+conventions, and read any existing `README.md` before updating it so valid developer
+notes are preserved rather than overwritten. Pause for explicit user confirmation
+before documenting a large directory tree (more than 15 subdirectories) or generating
+a multi-directory documentation set. Write concise documentation grounded in verified
+`[file:symbol]` source evidence (or explicit `None`) using normal Hermes file tools;
+separate verified behavior, inference and unanswered questions. Re-read written docs
+to confirm relative links resolve to existing files. When requested, use `egm_review`
+on a bounded documentation/source snapshot or run `hermes-egm:egm-drift-report` to
+verify consistency with live code; review coverage is only the supplied sources. Do not
+rewrite project policy, modify source code, run git commits or move files outside the
+user's authorized scope.
 
 ## Boundaries
 

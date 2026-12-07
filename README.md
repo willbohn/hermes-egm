@@ -25,10 +25,11 @@ upstream reviewer prompts are not bundled. See [NOTICE](NOTICE).
   exact source-line/quote checks, a reproducible snapshot fingerprint, exact-duplicate
   merging, and explicit incomplete/error states.
 - **Three lenses:** target-only comprehension with a short paraphrase and self-containment
-  findings; design (simplicity, alternatives and risks); and readiness (implementation
-  decisions, contracts and tests). Choose one or all three.
-- **Seven optional skills:** `egm-brainstorm`, `egm-draft`, `egm-review`, `egm-resolve`,
-  `egm-review-loop`, `egm-drift-report`, and `egm-bootstrap`, under the `hermes-egm:` namespace.
+  findings; design (simplicity, reuse, alternatives, false compromises and risks); and
+  readiness (implementation decisions, codebase claims, contracts and tests). Choose one or all three.
+- **Eight optional skills:** `egm-brainstorm`, `egm-draft`, `egm-review`, `egm-resolve`,
+  `egm-review-loop`, `egm-drift-report`, `egm-bootstrap`, and `egm-lite`, under the
+  `hermes-egm:` namespace.
 - **Selective activation:** `manual`, `suggest` (default), or project-scoped `auto`.
   Automatic calls have durable duplicate suppression and a per-session attempt limit.
 - **No new runtime packages, accounts or API keys.** Uses the documented
@@ -59,15 +60,23 @@ Open your project in Hermes and start a **new chat** so the tool and skills load
 The default mode is **suggest**: Hermes can recommend a review, then waits for you
 to request it. Automatic reviews are opt-in.
 
-### 3. Review your design
+### 3. Review your design (or an existing doc)
 
-Replace `design_draft.md` with your design document, then send:
+**Already have a design doc, README or PR plan?** Replace `design_draft.md` with your
+document, then send:
 
 > Use hermes-egm:egm-review to review design_draft.md against the relevant source files.
 > Use all three lenses, report incomplete reviewers, and don't edit anything.
 
-Hermes returns findings with quoted source evidence. Check the advice and choose
-what to change; the review tool does not edit files.
+Hermes returns findings with quoted source evidence and a target-only comprehension
+paraphrase. Check the advice and choose what to change; the review tool does not edit
+files. To check existing docs against live code, ask Hermes to load
+`hermes-egm:egm-drift-report`.
+
+**Small bug fix, refactor or spec tweak?** Use `hermes-egm:egm-lite` instead of a full
+brainstorm-and-design cycle: it runs a gated critique, checklist, optional Goldfish
+spec review, scope-contained execution, and optional diff review (including standalone
+diff reviews independent of any task checklist).
 
 ## How it works
 
@@ -90,10 +99,12 @@ It contains an intentionally incomplete design suitable for trying the review wo
 ### Other workflows
 
 Ask Hermes to load `hermes-egm:egm-brainstorm` to explore an idea,
-`hermes-egm:egm-draft` to write a specification, or `hermes-egm:egm-resolve` to work
-through findings. The [seven workflow skills](skills) guide the main agent;
+`hermes-egm:egm-draft` to write a specification, `hermes-egm:egm-resolve` to work
+through findings, or `hermes-egm:egm-lite` for small rapid iterations and standalone
+diff reviews. The [eight workflow skills](skills) guide the main agent;
 ordinary Hermes tools do authorized file work. The Goldfish review tool itself
-never reads or edits project files.
+never reads or edits project files. See [Resuming a workflow](docs/REVIEW_GUIDE.md#resuming-a-workflow)
+to pick up from existing artifacts.
 
 ## Selective activation
 
@@ -186,7 +197,12 @@ Requests run concurrently, with a 90-second provider timeout and
 The plugin does not retry or auto-repair. Hermes may
 apply its own provider retries/fallbacks; cancellation can stop waiting without
 aborting an already-running provider operation. These are not hard monetary caps.
-Usage may omit failed calls. Repeated review invocations consume more usage.
+Usage may omit failed calls. Repeated review invocations consume more usage; for small,
+well-understood changes, choose a single lens (`lenses=["design"]`) to reduce per-run calls,
+or use `hermes-egm:egm-lite` (whose optional spec and diff reviews each run two lenses, while
+routine changes can skip spec review).
+Before sharing any review example publicly, scrub secrets, credentials, internal paths/URLs
+and private data from both the design excerpt and the findings (findings quote the input).
 
 Exact duplicate findings are merged; similar but differently worded findings remain.
 The SHA-256 fingerprint identifies the supplied target/text snapshot, not its truth,

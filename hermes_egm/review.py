@@ -263,23 +263,25 @@ RUBRICS: dict[Lens, str] = {
     "comprehension": (
         "Test self-containment using only the target document. First write a short paraphrase "
         f"(2–4 sentences, at most {PARAPHRASE_MAX_CHARS} characters) of its stated goals, proposed "
-        "behavior and constraints, without filling gaps. Then find undefined terms, contradictions "
-        "and unstated assumptions that prevent understanding from the target alone. Cite only "
+        "behavior, described existing system (if any) and constraints, without filling gaps. "
+        "Then find undefined terms specific to this project or design, contradictions and "
+        "unstated assumptions that prevent understanding from the target alone. Cite only "
         "target lines; flag referenced context that is needed but not explained."
     ),
     "design": (
-        "Assess simplicity and alternatives: is the scope necessary, can a simpler approach meet "
-        "the stated goals, and are the chosen trade-offs justified? Identify material risks, "
-        "trust-boundary failures and failure modes; check whether mitigations and accepted "
-        "residual risks are explicit. Ground critique in the target and supplied supporting "
-        "sources; do not invent requirements."
+        "Assess simplicity, reuse and alternatives: is the scope necessary, can existing "
+        "components or a simpler approach meet the stated goals, and are chosen trade-offs "
+        "justified rather than unexamined false compromises? Note secondary trade-offs for any "
+        "suggested alternative. Identify material risks, trust-boundary failures and failure "
+        "modes; check whether mitigations and accepted residual risks are explicit. Ground "
+        "critique in the target and supplied supporting sources; do not invent requirements."
     ),
     "readiness": (
-        "Check implementation decisions against the target and supplied sources: are "
-        "interfaces/contracts, data flow, ownership, failure handling and testable acceptance "
-        "criteria concrete enough to implement without guessing? Identify unresolved choices "
-        "and feasibility constraints; check tests for important risks and error paths. "
-        "Do not infer missing implementation facts."
+        "Check implementation decisions and codebase claims against the target and supplied "
+        "sources: are interfaces/contracts, data flow, ownership, failure handling and testable "
+        "acceptance criteria concrete enough to implement without guessing? Flag contradictions "
+        "with supplied source files, unresolved choices and feasibility constraints; check tests "
+        "for important risks and error paths. Do not infer missing implementation facts."
     ),
 }
 SYSTEM_PROMPT = (

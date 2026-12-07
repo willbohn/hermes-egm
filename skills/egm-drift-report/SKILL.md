@@ -1,7 +1,7 @@
 ---
 name: egm-drift-report
 description: "Compare design claims with supplied implementation evidence."
-version: 0.2.0
+version: 0.4.0
 license: Apache-2.0
 ---
 
@@ -12,10 +12,12 @@ Construct a bounded snapshot containing the design as target and relevant code/t
 as sources. Explicitly state which files/behaviors were checked and which were not.
 Use `egm_review` with `readiness` and optionally `design`; the parent can describe the
 comparison goal in the target artifact, but must not inject prior conclusions as facts.
-Cross-check returned findings against current files. Report documented-but-unimplemented,
-implemented-but-undocumented, and uncertain differences. Never claim test execution from
-reading tests; run tests separately when authorized. Do not edit code/docs automatically
-or schedule a recurring task unless the user requests it.
+Cross-check returned findings and documented interfaces/invariants directly against
+current files. Report documented-but-unimplemented, implemented-but-undocumented, and
+uncertain differences (saving a dated `YYYY-MM-DD_DRIFT_REPORT.md` when a report file
+is requested). Never claim test execution from reading tests; run tests separately when
+authorized. Do not edit code/docs automatically or schedule a recurring task unless the
+user requests it.
 
 ## Boundaries
 

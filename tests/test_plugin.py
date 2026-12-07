@@ -70,7 +70,8 @@ class PluginTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(ctx.llm.calls), 1)
         self.assertNotIn("PARENT_ONLY_CANARY", str(ctx.llm.calls))
         self.assertNotIn("PRIVATE_PRIOR_DISCUSSION", str(ctx.llm.calls))
-        self.assertEqual(len(ctx.skills), 7)
+        self.assertEqual(len(ctx.skills), 8)
+        self.assertIn("egm-lite", ctx.skills)
         for path in ctx.skills.values():
             self.assertTrue(path.is_file(), str(path))
 

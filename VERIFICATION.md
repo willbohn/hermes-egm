@@ -53,11 +53,13 @@ Run `node --test .github/upstream-monitor.test.cjs` to test report updates local
 
 Triage Hermes API, storage and LLM behavior first. For Google EGM, review changes
 to methodology, reviewer contracts, validation and security for applicability;
-this project is not a source mirror. Its initial comparison baseline is the last
-upstream commit before the v0.2.0 release date, not a claim that all earlier work
-was reviewed. After triage, advance `GOOGLE_BASELINE` in
-`.github/upstream-monitor.cjs` through a PR. Until then the full outstanding range
-stays linked. No host pin, dependency, prompt or source updates happen automatically.
+this project is not a source mirror. Its initial comparison baseline was the last
+upstream commit before the v0.2.0 release date (not a claim that all earlier work
+was reviewed), and `GOOGLE_BASELINE` in `.github/upstream-monitor.cjs` has been
+advanced to `e295575105a0877cf5773d315001192d2993b775` after upstream triage. After
+future triage, advance `GOOGLE_BASELINE` through a PR; until then the full
+outstanding range stays linked. No host pin, dependency, prompt or source updates
+happen automatically.
 
 ## Recorded integration checks for v0.2.0
 
@@ -117,7 +119,8 @@ build fresh messages from the supplied prompts, schema and inputs. The plugin
 performs its own output validation, including when the host's optional
 `jsonschema` dependency is absent.
 
-The seven workflow skills are registered and present. Every prose workflow has
-not been exercised as a separate end-to-end scenario. The results do not establish
-compatibility with every provider adapter or future Hermes build, resistance to
-every prompt injection, semantic correctness of findings, or hard billing limits.
+The eight workflow skills are registered and present, with automated frontmatter and
+contract tests. Every prose workflow has not been exercised as a separate end-to-end
+scenario. The results do not establish compatibility with every provider adapter or
+future Hermes build, resistance to every prompt injection, semantic correctness of
+findings, or hard billing limits.
