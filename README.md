@@ -2,12 +2,17 @@
 
 # Hermes EGM
 
-**Design with context. Review with fresh eyes.**
+**Catch assumptions that made it into the chat but not the design doc.**
 
+**Three** review lenses · **Eight** optional skills · **No extra API keys**
+
+[![Checks on main](https://img.shields.io/github/actions/workflow/status/willbohn/hermes-egm/checks.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI&labelColor=0B0C0E)](https://github.com/willbohn/hermes-egm/actions/workflows/checks.yml)
+[![Latest release](https://img.shields.io/github/v/release/willbohn/hermes-egm?style=for-the-badge&logo=github&labelColor=0B0C0E&color=2855C5)](https://github.com/willbohn/hermes-egm/releases/latest)
 [![Hermes 0.22.7 or newer](https://img.shields.io/badge/Hermes-0.22.7%2B-FFDE1A?style=for-the-badge&labelColor=0B0C0E)](https://hermes-agent.nousresearch.com/docs/user-guide/features/plugins)
+[![Python 3.11 or newer](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white&labelColor=0B0C0E)](#development-and-verification)
 [![Apache 2.0 license](https://img.shields.io/badge/License-Apache%202.0-E5DEC9?style=for-the-badge&labelColor=0B0C0E)](LICENSE)
 
-[Quickstart](#quickstart) · [How it works](#how-it-works) · [Activation](#selective-activation) · [Security](#data-access-and-security-disclosure) · [Development](#development-and-verification)
+[**Quickstart**](#quickstart) · [Hermes Marketplace](https://hermesagent.com/marketplace/hermes-egm) · [How it works](#how-it-works) · [Activation](#selective-activation) · [Security](#data-access-and-security-disclosure) · [Development](#development-and-verification)
 
 Hermes EGM is an independent, native Hermes plugin inspired by Google's
 [Elephant/Goldfish Model](https://github.com/google/elephant-goldfish-model).
