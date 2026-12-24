@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Add live CI and release badges, Python requirements, and a Marketplace link to the README header.
 - Replace the Semgrep CI scan with Opengrep 2.1.0, pinned by release and checksum. Rules, pull-request baseline and failure behaviour are unchanged.
 
 ## 0.5.0 (2026-12-07)
